@@ -1,0 +1,26 @@
+name: Build Apps in Toss (.ait)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Latest .ait Bundle"
+          files: "**/*.ait"
+          make_latest: "true"
