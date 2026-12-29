@@ -1,0 +1,11 @@
+{
+  "name": "sports-legend-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "ait build"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  }
+}
